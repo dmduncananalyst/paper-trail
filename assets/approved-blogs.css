@@ -5,3 +5,12 @@
  .approved-blog .reading-masthead{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
  .approved-blog .reading-masthead>img{max-height:none}
 }
+
+/* Equal archive rows can grow to fit the longest card at each viewport. */
+.blog-story-list:has(> .approved-blog-card) {
+  display: grid;
+  grid-auto-rows: 1fr;
+}
+.blog-story-list > .approved-blog-card {
+  min-width: 0;
+}
