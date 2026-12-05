@@ -28,6 +28,10 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .release/public
+      # Pages can query the artifact before a completed upload becomes visible.
+      - name: Allow the uploaded artifact to become visible to Pages
+        shell: pwsh
+        run: Start-Sleep -Seconds 20
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
