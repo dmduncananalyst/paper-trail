@@ -3,7 +3,7 @@ window.PAPER_TRAIL_SERVICE_MENU={"en": {"All Services": "All Services", "All Pac
 (() => {
   const scriptRoot = new URL('.', document.currentScript.src);
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('service-package-overviews.css', scriptRoot);
+  css.rel = 'stylesheet'; css.setAttribute('blocking', 'render'); css.href = new URL('service-package-overviews.css', scriptRoot);
   document.head.append(css);
   document.documentElement.dataset.navigationReady = 'true';
   const init = () => {
@@ -80,5 +80,18 @@ window.PAPER_TRAIL_SERVICE_MENU={"en": {"All Services": "All Services", "All Pac
     addEventListener('resize', close);
     addEventListener('scroll', () => { const current = groups.find(g => !g.panel.hidden); if (current) position(current); }, {passive:true});
   };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  if (document.readyState === 'loading') {
+    // Wait for the parser to finish the header, without waiting on the rest of the page.
+    const observer = new MutationObserver(() => {
+      const header = document.querySelector('.pt-header');
+      if (!header?.nextElementSibling) return;
+      observer.disconnect();
+      init();
+    });
+    observer.observe(document.documentElement, {childList:true, subtree:true});
+    document.addEventListener('DOMContentLoaded', () => {
+      observer.disconnect();
+      init();
+    }, {once:true});
+  } else init();
 })();
