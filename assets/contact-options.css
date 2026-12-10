@@ -27,3 +27,17 @@
 .two-primary-actions .consultation-choices{gap:12px;margin-top:16px;flex-direction:column}
 .two-primary-actions .consultation-choices>.action{width:100%;box-sizing:border-box;text-align:center}
 @media(max-width:650px){.service-inquiry-actions.four-contact-options.two-primary-actions{grid-template-columns:1fr;max-width:380px}.two-primary-actions>.inline-consultation{width:100%}.two-primary-actions>a.action{max-width:none}}
+
+.contact-main > .contact-locations {
+  justify-content: center;
+  margin-block: 24px 30px;
+}
+
+.contact-main > .contact-locations > .action {
+  cursor: pointer;
+}
+
+.contact-main > .contact-locations > .action.quiet:is(:hover, :active) {
+  background: #666 !important;
+  color: #fff !important;
+}
