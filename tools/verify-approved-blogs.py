@@ -50,7 +50,7 @@ for item in manifest:
         with urlopen('http://127.0.0.1:8765/'+u.path.replace(' ','%20'),timeout=10) as r:
             assert r.status==200
         local_links+=1
-    source=Path(r'C:\Users\Owner\OneDrive\Desktop')/item['photo']
+    source=(Path.home() / 'OneDrive/Desktop')/item['photo']
     copied=ROOT/'assets/photos'/item['photo']
     assert source.read_bytes()==copied.read_bytes()
     assert hashlib.sha256(copied.read_bytes()).hexdigest()==item['sha256']

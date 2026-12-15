@@ -6,7 +6,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'verification/approved-blogs-20261020'
 OUT.mkdir(parents=True, exist_ok=True)
-PDF = Path(r'C:\Users\Owner\Downloads\Paper_Trail_Two_Blogs_UPDATED_PHOTO_NAMES.pdf')
+PDF = (Path.home() / 'Downloads/Paper_Trail_Two_Blogs_UPDATED_PHOTO_NAMES.pdf')
 raw = PDF.read_bytes()
 streams = {}
 for m in re.finditer(rb'(\d+) 0 obj\s*<<((?:(?!endobj).)*?)>>\s*stream\r?\n(.*?)\r?\nendstream', raw, re.S):
@@ -72,7 +72,7 @@ for first,last,image_stream,slug,filename,alt in assignments:
         assert url.startswith('https://')
         references.append({'label':label,'url':url})
     photo=ROOT/'assets/photos'/filename
-    source=Path(r'C:\Users\Owner\OneDrive\Desktop')/filename
+    source=(Path.home() / 'OneDrive/Desktop')/filename
     shutil.copyfile(source,photo)
     image_bytes=photo.read_bytes(); width,height=struct.unpack('>II',image_bytes[16:24])
     assert image_bytes==source.read_bytes()

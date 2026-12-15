@@ -42,7 +42,7 @@ foreach($a in $assignments){
  # The disclaimer and opening paragraph are split across PDF text blocks.
  $article[0].text+=' '+$article[1].text;$article=@($article[0])+@($article|Select-Object -Skip 2)
  $refs=@($all.GetRange($refsAt+1,$all.Count-$refsAt-1)|ForEach-Object {@{label=($_.text -replace '(Internal|Milestone)$','');url=($_.text -replace '(Internal|Milestone)$','')}})
- $source=Join-Path 'C:\Users\Owner\OneDrive\Desktop' $a.photo
+ $source=Join-Path (Join-Path $env:USERPROFILE 'OneDrive/Desktop') $a.photo
  Copy-Item -LiteralPath $source -Destination (Join-Path $root ('assets/photos/'+$a.photo))
  $bytes=[IO.File]::ReadAllBytes($source)
  $width=($bytes[16]*16777216+$bytes[17]*65536+$bytes[18]*256+$bytes[19]);$height=($bytes[20]*16777216+$bytes[21]*65536+$bytes[22]*256+$bytes[23])

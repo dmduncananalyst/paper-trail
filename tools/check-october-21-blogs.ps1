@@ -1,4 +1,5 @@
 $ErrorActionPreference='Stop'
+$root=Split-Path $PSScriptRoot -Parent
 $out=Join-Path (Get-Location) 'verification/approved-blogs-20261021'
 $targets=Invoke-RestMethod 'http://127.0.0.1:9264/json'
 $target=$targets | Where-Object type -EQ 'page' | Select-Object -First 1
@@ -21,7 +22,7 @@ $results=@()
 foreach($width in @(320,390,834,909,1440)){
  Cdp 'Emulation.setDeviceMetricsOverride' @{width=$width;height=1000;deviceScaleFactor=1;mobile=($width -le 390)}|Out-Null
  foreach($route in $routes){
-  Cdp 'Page.navigate' @{url=('file:///C:/Users/Owner/OneDrive/Documents/GitHub/paper-trail/'+$route)}|Out-Null
+  Cdp 'Page.navigate' @{url=([uri](Join-Path $root $route)).AbsoluteUri}|Out-Null
   $ready='(async()=>{for(let i=0;i<150;i++){if(location.pathname.endsWith('+($route|ConvertTo-Json -Compress)+')&&document.readyState==="complete"&&window.paperTrailUI){await document.fonts.ready;await Promise.all([...document.images].map(x=>x.decode().catch(()=>{})));await new Promise(r=>setTimeout(r,100));return true}await new Promise(r=>setTimeout(r,50))}throw Error("Page not ready")})()'
   Eval $ready|Out-Null
   $state=Eval '(()=>{const images=[...document.querySelectorAll(".approved-blog img,.approved-blog-card>img")].map(i=>{const b=i.getBoundingClientRect(),s=getComputedStyle(i);return {src:decodeURI(new URL(i.src).pathname),naturalWidth:i.naturalWidth,naturalHeight:i.naturalHeight,width:b.width,height:b.height,fit:s.objectFit,ratioError:Math.abs(b.width/b.height-i.naturalWidth/i.naturalHeight)}});return {title:document.title,h1:document.querySelector("h1")?.textContent,overflow:document.documentElement.scrollWidth>innerWidth+1,images,archiveLinks:[...document.querySelectorAll(".approved-blog-card a")].map(a=>a.getAttribute("href")),references:[...document.querySelectorAll(".reference-list a")].map(a=>({text:a.textContent,href:a.href})),intro:[...document.querySelectorAll(".approved-blog .reading-spread > p")].map(p=>p.textContent),sections:[...document.querySelectorAll(".approved-blog .story-section")].map(s=>({heading:s.querySelector("h2").textContent,paragraphs:[...s.querySelectorAll("p")].map(p=>p.textContent)})),navBlog:!!document.querySelector(".pt-nav a[href=\"blog.html\"]"),chatReady:!!document.querySelector("dialog.chat"),emailReady:!!document.querySelector("dialog.email-dialog")}})()'
@@ -41,7 +42,7 @@ foreach($width in @(320,390,834,909,1440)){
  }
 }
 # Exercise existing dialogs without submitting a message or contacting an integration.
-Cdp 'Page.navigate' @{url='file:///C:/Users/Owner/OneDrive/Documents/GitHub/paper-trail/blog.html'}|Out-Null
+Cdp 'Page.navigate' @{url=([uri](Join-Path $root 'blog.html')).AbsoluteUri}|Out-Null
 Eval '(async()=>{for(let i=0;i<100;i++){if(location.pathname.endsWith("blog.html")&&document.readyState==="complete"&&window.paperTrailUI)return true;await new Promise(r=>setTimeout(r,50))}throw Error("Archive not ready")})()'|Out-Null
 $dialogs=Eval '(()=>{const e=document.querySelector("[data-email]");e.click();const email=document.querySelector(".email-dialog").open;document.querySelector(".email-close").click();const b=document.querySelector(".chat-launcher,[data-open-chat]");b?.click();return {emailOpened:email,emailClosed:!document.querySelector(".email-dialog").open,chatOpened:!!document.querySelector("#conversation-dialog[open],dialog.chat[open]")}})()'
 if(!$dialogs.emailOpened -or !$dialogs.emailClosed -or !$dialogs.chatOpened){throw 'Dialog regression check failed'}

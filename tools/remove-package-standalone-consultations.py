@@ -45,7 +45,7 @@ def capture():
     inventory=json.loads(read(ROOT/'tools/production-pages.json'))
     all_routes=inventory['english']+[language+'/'+name for language,names in inventory['locales'].items() for name in names]
     data={'pages':{route:read(ROOT/route) for route in ROUTES},'outside_scope_sha256':{route:sha(read(ROOT/route)) for route in all_routes if route not in ROUTES}}
-    shot=Path('C:/Users/Owner/OneDrive/Pictures/Screenshots/Screenshot (561).png')
+    shot=(Path.home() / 'OneDrive/Pictures/Screenshots/Screenshot (561).png')
     data['reference']={'filename':shot.name,'sha256':hashlib.sha256(shot.read_bytes()).hexdigest()}
     dump(path,data)
     return data

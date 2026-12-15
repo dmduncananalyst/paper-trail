@@ -1,3 +1,14 @@
+# Authorized translation completion phase - October 27, 2026
+
+The owner explicitly authorized completing all new and updated project content
+in English and the nine existing additional languages using the existing Google
+Cloud Translation workflow. This supersedes the earlier review-phase paid-call
+hold. Reuse correct saved translations; generate only missing results and integrate
+the actual localized HTML, navigation, cards, selectors, canonical/hreflang and
+sitemaps. Preserve existing usage accounting, deduplication and uncertain-request
+protections. No HubSpot submissions, attachment uploads, staging, commits, pushes,
+deployment or publication are authorized. Keep everything local for final review.
+
 # Paper Trail blog updates
 
 The owner has given standing approval to translate every new or edited blog into
@@ -51,3 +62,82 @@ verification folders and audit folders. Preserve all other project instructions.
 - Never modify unrelated website content or application functionality.
 - Do not delete local files or remove approved documentation/assets as incidental
   cleanup. Keep requested changes local and reviewable until approved.
+
+## Mandatory photography production standards
+
+These requirements apply to every photograph, blog, service page and website assignment, including recurring batches.
+
+1. Read the specific article or page and identify what the photograph must communicate. Make the main subject and activity specific to that assignment.
+2. Review the existing collection and compare candidates side by side. Vary the main subject, activity, perspective, composition, objects and visual story. Changing people, clothing or backgrounds does not create a different concept.
+3. Position documents, devices and equipment toward the people using them. Use observational camera angles and let naturally obscured information stay obscured.
+4. Verify all visible words, numbers, charts and professional identification. Use meaningful sample figures with checked calculations and fictional records. Reject nonsense, mislabeled graphs, blank active displays, unnecessary logos, watermarks and confidential information.
+5. Match the work, attire, identification, equipment and setting to the profession. Use correctly spelled SECURITY identification and, when the subject is armed security, realistic safely holstered duty equipment. Clearly distinguish police where relevant. Match cleaning tools and protective equipment to the specific service. Use subject-specific financial and marketing activities. Real property listings use actual property photography only.
+6. Check anatomy, hands, posture, activity and the physical setting. Avoid hands resting on faces or heads and repeated staged conversations. Represent White, Black, Asian, Middle Eastern and Mexican people naturally across the collection.
+7. Open and visually inspect the actual candidate. Compare it with the relevant published and new images, reject failures, optimize the accepted photograph as WebP, write accurate alt text and inspect the image in the rendered page and archive at all required viewports.
+8. Research authentic professional document formats before generating any image containing invoices, payroll statements, financial reports, marketing reports, real estate documents or similar materials. Use realistic document structure, appropriate fields, restrained professional typography, meaningful fictional information and checked calculations. Review the rendered document against the reference format and make sure it naturally faces the user of the document or screen.
+
+## Mandatory photography standard for professional screens and charts
+
+Apply this standard to every photograph on every blog and service page. Research authentic examples of the relevant professional software, report, or document before preparing a photograph. Use meaningful, realistic, topic-specific information on every visible screen, tablet, laptop, document, chart, and graph.
+
+Where applicable, give charts a descriptive title, readable category labels, accurate values, labeled axes and units, a reporting period, and a legend explaining the colors. Check that totals reconcile, percentages use the correct denominator, and graphics encode the actual values. Use professional typography and layout. Omit decorative graphs, unlabeled charts, arbitrary lines, and placeholder dashboard components. Create a separate verified sample dashboard when needed and integrate it into the scene.
+
+Position screens and documents toward the people using them. Inspect every generated photograph at full resolution before integrating it. Reject and correct any visible interface, chart, or document with unrealistic content, incorrect figures, or misleading presentation. All existing photography standards also apply.
+
+## Permanent layout spacing and publication checks
+
+Leave at least 30 CSS px of clear space between major content sections unless
+an existing approved design intentionally joins them. Space headings,
+subheadings, paragraphs, images, icons, navigation links, cards, and buttons
+comfortably. Keep card and row gaps consistent. Give cards, forms, and dialogs
+balanced interior padding. Keep the final content element and standalone buttons
+clear of the next section and footer. Do not let unrelated elements touch.
+Use readable type and natural content heights without oversizing containers
+or creating unnecessary empty areas.
+
+On every applicable blog page, measure exactly 30 CSS px of rendered clear
+space from the last article card row to numbered pagination, from pagination
+to the next existing button or section, or from the last article card row
+directly to that button or section when there is no pagination. Measure the
+gap from the bottom of the last category card to the next section and from
+the bottom of any existing standalone contact button to the start of the
+footer. When a full-width section follows, measure to its visible top edge.
+Maintain balanced spacing on main Blog, category, pagination, and article
+pages whenever new articles or routes are published.
+
+Before requesting approval, visually inspect the rendered result and measure
+element edges at phone, tablet, smaller laptop, desktop, and large-monitor
+widths in all applicable languages. Check how margins, padding, container
+dimensions, and breakpoints interact. Verify the intended spacing and
+readability in screenshots and in the browser, and correct discrepancies
+before presenting the work.
+
+
+## Blog category pagination
+
+Show at most four articles per category page on mobile and six on tablets,
+laptops, and desktops. Order articles newest first. Show numbered pagination
+when the category has more articles than the applicable limit, with Previous
+and Next where applicable. Rebuild pagination and the sitemap whenever a blog
+is published. Verify that each article is reachable once in each pagination
+sequence and that the required 30 CSS px spacing renders at every width.
+Center a single article card or any incomplete final row as a group on
+category and pagination pages. Keep the card dimensions and gaps used
+in full rows, and verify the alignment at each responsive breakpoint.
+
+## Paper Trail category archive and photography
+
+Assign every new article URL in tools/build-blog-categories.py. After updating
+the archive card and finishing the saved translation workflow, run
+python tools/build-blog-categories.py to rebuild all ten category archives,
+their numbered pagination, language navigation routes and sitemaps. Retain
+the original localized article cards in the archive source template.
+
+Use original finished category photographs with financial records visible
+at the point of review. Before preparing the scene, consult a professional
+reference for the screen or report. Typeset any information that cannot be
+reproduced faithfully in the photograph, and integrate the verified record
+at the same viewing angle as the person using it. Inspect the original
+image at 100% scale and zoom in to check labels, amounts and totals. Reject
+blank displays, unreadable or distorted financial information and images
+where a shallow depth of field obscures the record.

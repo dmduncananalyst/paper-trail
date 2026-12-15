@@ -6,7 +6,7 @@ import hashlib, json, re, sys
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'verification/articles-20261113'
 OUT.mkdir(exist_ok=True)
-PDF = Path(r'C:\Users\Owner\Downloads\Paper_Trail_Final_8_Articles_Content_Metadata_Sources.pdf')
+PDF = (Path.home() / 'Downloads/Paper_Trail_Final_8_Articles_Content_Metadata_Sources.pdf')
 
 def save(name, value):
     (OUT/name).write_text(json.dumps(value, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')

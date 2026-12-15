@@ -1,5 +1,5 @@
 $ErrorActionPreference='Stop'
-$path='C:\Users\Owner\Downloads\Paper_Trail_Two_Blogs_UPDATED_PHOTO_NAMES.pdf'
+$path=(Join-Path $env:USERPROFILE 'Downloads/Paper_Trail_Two_Blogs_UPDATED_PHOTO_NAMES.pdf')
 $raw=[Text.Encoding]::GetEncoding(28591).GetString([IO.File]::ReadAllBytes($path))
 function Decode85([string]$s){
  $out=[Collections.Generic.List[byte]]::new(); $group=[Collections.Generic.List[int]]::new()

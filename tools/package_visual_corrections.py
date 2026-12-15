@@ -36,7 +36,7 @@ def capture():
     path=BASE/'approved-source.json'
     if path.exists():return json.loads(read(path))
     data={'pages':{prefix(l)+r:read(ROOT/prefix(l)/r) for l in LANGS for r in ROUTES},'preserved_files':original_source()['preserved_files'],'screenshots':{}}
-    folder=Path('C:/Users/Owner/OneDrive/Pictures/Screenshots')
+    folder=(Path.home() / 'OneDrive/Pictures/Screenshots')
     for number in range(555,560):
         file=folder/f'Screenshot ({number}).png'
         if file.exists():data['screenshots'][file.name]={'sha256':hashlib.sha256(file.read_bytes()).hexdigest()}

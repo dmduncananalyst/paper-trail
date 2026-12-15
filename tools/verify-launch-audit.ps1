@@ -19,7 +19,7 @@ $expectedPages=New-Object 'Collections.Generic.HashSet[string]' ([StringComparer
 foreach($name in $inventory.english){[void]$expectedPages.Add($name)}
 foreach($language in $languages){foreach($name in $inventory.locales.$language){[void]$expectedPages.Add($language+'/'+$name)}}
 # All Bundles uses the existing Packages template and existing quote/consultation links.
-$withoutChat=@('all-bundles.html','financial-analysis.html','weekly-bookkeeping.html','packages.html','request-a-custom-quote.html','enterprise-monthly-bookkeeping-quote.html','enterprise-weekly-bookkeeping-quote.html','enterprise-accounts-billing-quote.html','bookkeeping-repair-quote.html')
+$withoutChat=@('all-bundles.html','all-bookkeeping-support.html','financial-analysis.html','weekly-bookkeeping.html','packages.html','request-a-custom-quote.html','enterprise-monthly-bookkeeping-quote.html','enterprise-weekly-bookkeeping-quote.html','enterprise-accounts-billing-quote.html','bookkeeping-repair-quote.html')
 # Approved November industry and service layouts use quote and consultation links.
 # Require zero chat configurations on these exact routes in every language.
 $withoutChat+=@(
