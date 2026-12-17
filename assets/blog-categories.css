@@ -70,3 +70,12 @@
   .pt-blog .pt-category-articles .blog-preview { margin: 0; line-height: 1.55; }
   .pt-blog .pt-category-articles .blog-story .action { margin: 12px auto 0; }
 }
+
+.pt-blog .pt-category-articles:has(a[href="what-is-payroll-and-how-it-works.html"]) {
+  grid-auto-rows: 1fr !important;
+}
+.pt-blog .pt-category-articles:has(a[href="what-is-payroll-and-how-it-works.html"]) > .blog-story > img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover !important;
+}

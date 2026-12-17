@@ -15,8 +15,8 @@ SLUGS = [
 # Each archive keeps its original article cards in the source template.
 # Category entries are keyed by stable article URLs.
 GROUPS = (
-    "having-a-payroll-company-does-not-replace-a-bookkeeper local-bookkeeping-vs-online-bookkeeping-services what-is-bookkeeping-and-its-importance bookkeeper-vs-accountant-vs-cpa bookkeeping-checklist-for-new-businesses what-is-a-bookkeeper-and-do-i-need-one what-small-business-owners-need-to-know-about-bookkeeping can-a-bookkeeper-catch-up-months-of-missing-transactions secure-access-approvals-outsourced-bookkeeping switch-bookkeeping-providers-midyear-record-transfer outsourced-bookkeeping-vs-first-in-house-bookkeeper five-reasons-every-business-needs-bookkeeping when-personal-and-business-spending-become-one the-real-cost-of-monthly-bookkeeping-for-small-businesses the-point-when-managing-your-own-books-stops-making-sense catch-up-bookkeeping-overdue-books",
-    "payroll-taxes-vs-income-taxes california-payroll-record-retention-requirements can-a-monthly-review-catch-payroll-and-sales-tax-gaps",
+    "having-a-tax-person-does-not-replace-a-bookkeeper having-a-payroll-company-does-not-replace-a-bookkeeper local-bookkeeping-vs-online-bookkeeping-services what-is-bookkeeping-and-its-importance bookkeeper-vs-accountant-vs-cpa bookkeeping-checklist-for-new-businesses what-is-a-bookkeeper-and-do-i-need-one what-small-business-owners-need-to-know-about-bookkeeping can-a-bookkeeper-catch-up-months-of-missing-transactions secure-access-approvals-outsourced-bookkeeping switch-bookkeeping-providers-midyear-record-transfer outsourced-bookkeeping-vs-first-in-house-bookkeeper five-reasons-every-business-needs-bookkeeping when-personal-and-business-spending-become-one the-real-cost-of-monthly-bookkeeping-for-small-businesses the-point-when-managing-your-own-books-stops-making-sense catch-up-bookkeeping-overdue-books",
+    "what-is-payroll-and-how-it-works payroll-taxes-vs-income-taxes california-payroll-record-retention-requirements can-a-monthly-review-catch-payroll-and-sales-tax-gaps",
     "invoices-vs-receipts-vs-bills invoicing-software-vs-professional-invoicing-services what-is-invoicing-and-why-is-it-important managing-business-expenses-when-customers-pay-late accounts-payable-and-receivable vendor-paid-twice-nobody-noticed-for-months customer-deposits-spent-like-earnings-work-still-owed gift-cards-sold-money-collected-work-still-owed-in-january",
     "when-your-business-makes-money-but-you-cannot-afford-to-pay-yourself business-expenses-paid-personal-credit-card business-loan-proceeds-nobody-can-show-where-money-went lender-asked-for-clean-financials-books-could-not-answer profit-vs-cash-flow-business-money",
     "hiring-a-bookkeeper-for-your-quickbooks square-stripe-booking-app-deposits-not-matching-bank sales-report-bank-deposits-never-agree can-a-bank-feed-change-a-reconciled-month",
@@ -164,8 +164,10 @@ def build():
 
     for filename, languages in (("sitemap.xml", ["en"]), ("sitemap-translations.xml", list(LABELS)[1:])):
         path = ROOT / filename
-        xml = re.sub(r'\s*<url>\s*<loc>[^<]+/blog-category-[^<]+</loc>\s*</url>', "", path.read_text(encoding="utf-8"))
-        records = "".join(f'<url><loc>{ORIGIN}{prefix(lang)}{name}</loc></url>\n' for lang in languages for name in sorted(routes[lang]))
+        previous = path.read_text(encoding="utf-8")
+        dates = dict(re.findall(r'<loc>([^<]+)</loc>\s*(<lastmod>[^<]+</lastmod>)', previous))
+        xml = re.sub(r'\s*<url>\s*<loc>[^<]+/blog-category-[^<]+</loc>(?:\s*<lastmod>[^<]+</lastmod>)?\s*</url>', "", previous)
+        records = "".join(f'<url><loc>{ORIGIN}{prefix(lang)}{name}</loc>{dates.get(ORIGIN + prefix(lang) + name, "")}</url>\n' for lang in languages for name in sorted(routes[lang]))
         path.write_text(xml.replace("</urlset>", records + "</urlset>"), encoding="utf-8")
     translation_routes = ROOT / "assets/translation-workflow/routes.js"
     current = translation_routes.read_text(encoding="utf-8").split("=", 1)[1].strip().removesuffix(";")
