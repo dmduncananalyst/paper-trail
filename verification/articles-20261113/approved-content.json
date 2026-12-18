@@ -24,7 +24,7 @@
       },
       {
         "heading": false,
-        "text": "When a customer disputes an invoice, document the issue and the resolution. Do not simply erase an unpaid balance to make the report look cleaner. Credit memos, adjustments, and write offs should follow an approved process so the records explain what happened."
+        "text": "When a customer disputes an invoice, document the issue and the resolution. Do not simply erase an unpaid balance to make the report look cleaner. Credit memos, adjustments, and write-offs should follow an approved process so the records explain what happened."
       },
       {
         "heading": true,
@@ -59,7 +59,7 @@
     ],
     "slug": "accounts-payable-and-receivable.html",
     "canonical": "https://www.papertrailusa.com/accounts-payable-and-receivable.html",
-    "meta_title": "Accounts Payable and Accounts Receivable: Keeping Bills and Customer Payments Organized",
+    "meta_title": "Tracking Accounts Payable and Accounts Receivable",
     "description": "Learn how accurate accounts payable and receivable records support invoice tracking, vendor payments, reconciliations, and cash planning.",
     "date": "2026-11-13",
     "image": "assets/photos/accounts-payable-and-receivable-20261113.jpg",
@@ -121,7 +121,7 @@
     ],
     "slug": "bookkeeping-checklist-for-new-businesses.html",
     "canonical": "https://www.papertrailusa.com/bookkeeping-checklist-for-new-businesses.html",
-    "meta_title": "A Bookkeeping Checklist for New Businesses Before Transactions Pile Up",
+    "meta_title": "A Bookkeeping Checklist for New Businesses | Paper Trail",
     "description": "Use this bookkeeping checklist to organize business accounts, receipts, invoices, reconciliations, and records from the start.",
     "date": "2026-11-13",
     "image": "assets/photos/bookkeeping-checklist-for-new-businesses-20261113.jpg",
@@ -179,7 +179,7 @@
     ],
     "slug": "5-ways-to-cut-your-small-business-tax-bill-in-2025.html",
     "canonical": "https://www.papertrailusa.com/5-ways-to-cut-your-small-business-tax-bill-in-2025.html",
-    "meta_title": "Five Recordkeeping Steps That Could Help a Business Avoid Overpaying Taxes for 2025",
+    "meta_title": "Five Recordkeeping Tips to Avoid Overpaying 2025 Taxes",
     "description": "Review five recordkeeping practices that help businesses document deductible expenses, payments, and financial activity for tax preparation.",
     "date": "2026-11-13",
     "image": "assets/photos/5-ways-to-cut-your-small-business-tax-bill-in-2025-20261113.jpg",
@@ -388,7 +388,7 @@
       },
       {
         "tag": "p",
-        "text": "A tax preparer needs business records that explain income, expenses and other transactions. When the bank balance has not been reconciled for months, old payments remain uncategorized and invoices are missing, the first challenge is not completing a tax form. It is finding out what actually happened. A monthly cleanup process can reduce reconstruction work and give the preparer a clearer starting point."
+        "text": "A tax preparer needs business records that explain income, expenses, and other transactions. When the bank balance has not been reconciled for months, old payments remain uncategorized and invoices are missing, the first challenge is not completing a tax form. It is finding out what actually happened. A monthly cleanup process can reduce reconstruction work and give the preparer a clearer starting point."
       },
       {
         "tag": "h2",
@@ -396,7 +396,7 @@
       },
       {
         "tag": "p",
-        "text": "Start with the final statement for every business checking account, savings account, credit card and payment processor that feeds the books. Compare beginning balances, transactions and ending balances. Look for duplicated transfers, missing deposits, deposits recorded as sales twice and outstanding items that should have cleared. A reconciliation is complete only when the recorded activity agrees with the external source, not when the accounting software merely displays a green check."
+        "text": "Start with the final statement for every business checking account, savings account, credit card, and payment processor that feeds the books. Compare beginning balances, transactions, and ending balances. Look for duplicated transfers, missing deposits, deposits recorded as sales twice and outstanding items that should have cleared. A reconciliation is complete only when the recorded activity agrees with the external source, not when the accounting software merely displays a green check."
       },
       {
         "tag": "h2",
@@ -404,7 +404,7 @@
       },
       {
         "tag": "p",
-        "text": "Separate owner transfers from customer revenue and ordinary business expenses. Review loan proceeds and principal payments so they are not confused with sales or routine expenses. Examine unpaid customer invoices, vendor bills, refunds, merchant fees and purchases paid personally. Confirm that supporting documentation exists for unusually large or unfamiliar transactions. The IRS emphasizes that business books and retained source documents support financial statements and tax return items."
+        "text": "Separate owner transfers from customer revenue and ordinary business expenses. Review loan proceeds and principal payments so they are not confused with sales or routine expenses. Examine unpaid customer invoices, vendor bills, refunds, merchant fees, and purchases paid personally. Confirm that supporting documentation exists for unusually large or unfamiliar transactions. The IRS emphasizes that business books and retained source documents support financial statements and tax return items."
       },
       {
         "tag": "h2",
@@ -427,8 +427,8 @@
     ],
     "slug": "how-to-prepare-your-books-for-tax-season.html",
     "canonical": "https://www.papertrailusa.com/how-to-prepare-your-books-for-tax-season.html",
-    "meta_title": "Monthly Bookkeeping Cleanup Before Tax Preparation | Paper Trail",
-    "description": "Review bank reconciliations, expense categories, unpaid invoices and missing records before delivering books to a tax preparer.",
+    "meta_title": "Monthly Bookkeeping Cleanup Before Tax Preparation",
+    "description": "Review bank reconciliations, expense categories, unpaid invoices, and missing records before delivering books to a tax preparer.",
     "date": "2026-11-20",
     "image": "assets/blog-20261119/monthly-bookkeeping-cleanup-before-tax-preparation.jpg",
     "alt": "Hands sorting bookkeeping folders and receipts beside a laptop"
