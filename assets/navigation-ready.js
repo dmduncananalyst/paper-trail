@@ -77,6 +77,10 @@ window.PAPER_TRAIL_SERVICE_MENU={"en":{"All Services":"All Services","All Packag
           "tax-ready-bookkeeping.html"
         ],
         [
+          "Tax-Ready Documents",
+          "tax-ready-documents.html"
+        ],
+        [
           "Year End Bookkeeping",
           "year-end-bookkeeping.html"
         ],
@@ -125,6 +129,10 @@ window.PAPER_TRAIL_SERVICE_MENU={"en":{"All Services":"All Services","All Packag
         [
           "Contabilidad preparada para impuestos",
           "tax-ready-bookkeeping.html"
+        ],
+        [
+          "Documentos para la declaración de impuestos",
+          "tax-ready-documents.html"
         ],
         [
           "Contabilidad de fin de año",
@@ -177,6 +185,10 @@ window.PAPER_TRAIL_SERVICE_MENU={"en":{"All Services":"All Services","All Packag
           "tax-ready-bookkeeping.html"
         ],
         [
+          "مدارک آماده برای اظهارنامه مالیاتی",
+          "tax-ready-documents.html"
+        ],
+        [
           "حسابداری پایان سال",
           "year-end-bookkeeping.html"
         ],
@@ -225,6 +237,10 @@ window.PAPER_TRAIL_SERVICE_MENU={"en":{"All Services":"All Services","All Packag
         [
           "Հարկային հաշվառում",
           "tax-ready-bookkeeping.html"
+        ],
+        [
+          "Հարկային հայտարարագրման փաստաթղթեր",
+          "tax-ready-documents.html"
         ],
         [
           "Տարեվերջյան հաշվապահություն",
@@ -277,6 +293,10 @@ window.PAPER_TRAIL_SERVICE_MENU={"en":{"All Services":"All Services","All Packag
           "tax-ready-bookkeeping.html"
         ],
         [
+          "报税所需文件",
+          "tax-ready-documents.html"
+        ],
+        [
           "年终账目",
           "year-end-bookkeeping.html"
         ],
@@ -325,6 +345,10 @@ window.PAPER_TRAIL_SERVICE_MENU={"en":{"All Services":"All Services","All Packag
         [
           "세무 준비 회계",
           "tax-ready-bookkeeping.html"
+        ],
+        [
+          "세금 신고용 서류",
+          "tax-ready-documents.html"
         ],
         [
           "연말 결산",
@@ -377,6 +401,10 @@ window.PAPER_TRAIL_SERVICE_MENU={"en":{"All Services":"All Services","All Packag
           "tax-ready-bookkeeping.html"
         ],
         [
+          "Mga Dokumentong Handa para sa Buwis",
+          "tax-ready-documents.html"
+        ],
+        [
           "Pag-iingat ng Aklat sa Katapusan ng Taon",
           "year-end-bookkeeping.html"
         ],
@@ -425,6 +453,10 @@ window.PAPER_TRAIL_SERVICE_MENU={"en":{"All Services":"All Services","All Packag
         [
           "పన్నుకు సిద్ధంగా ఉన్న బుక్కీపింగ్",
           "tax-ready-bookkeeping.html"
+        ],
+        [
+          "పన్ను దాఖలుకు సిద్ధమైన పత్రాలు",
+          "tax-ready-documents.html"
         ],
         [
           "సంవత్సరాంతపు బుక్కీపింగ్",
@@ -477,6 +509,10 @@ window.PAPER_TRAIL_SERVICE_MENU={"en":{"All Services":"All Services","All Packag
           "tax-ready-bookkeeping.html"
         ],
         [
+          "Документы для налоговой отчётности",
+          "tax-ready-documents.html"
+        ],
+        [
           "Годовое ведение бухгалтерского учета",
           "year-end-bookkeeping.html"
         ],
@@ -525,6 +561,10 @@ window.PAPER_TRAIL_SERVICE_MENU={"en":{"All Services":"All Services","All Packag
         [
           "مسك الدفاتر الضريبي",
           "tax-ready-bookkeeping.html"
+        ],
+        [
+          "مستندات جاهزة للإقرار الضريبي",
+          "tax-ready-documents.html"
         ],
         [
           "مسك الدفاتر في نهاية العام",
