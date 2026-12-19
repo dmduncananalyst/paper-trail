@@ -79,3 +79,7 @@
   aspect-ratio: 3 / 2;
   object-fit: cover !important;
 }
+
+html[lang="en"] .pt-blog [data-category-route="blog-category-bookkeeping"] .pt-category-articles {
+  grid-auto-rows: 1fr !important;
+}
