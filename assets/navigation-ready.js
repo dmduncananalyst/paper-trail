@@ -602,7 +602,8 @@ window.PAPER_TRAIL_SERVICE_MENU={"en":{"All Services":"All Services","All Packag
       ['Membership Businesses', 'membership-business-bookkeeping.html'],
       ['Professional Services', 'professional-services-bookkeeping.html'],
       ['Real Estate', 'real-estate-bookkeeping.html'],
-      ['Fitness', 'fitness-bookkeeping.html']
+      ['Fitness', 'fitness-bookkeeping.html'],
+      ['Lawyers', 'lawyers.html']
     ];
     const support = bookkeepingSupport[locale] || bookkeepingSupport.en;
     function link(name, route) {

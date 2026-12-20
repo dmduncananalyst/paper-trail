@@ -23,7 +23,7 @@ $withoutChat=@('all-bundles.html','all-bookkeeping-support.html','financial-anal
 # Approved November industry and service layouts use quote and consultation links.
 # Require zero chat configurations on these exact routes in every language.
 $withoutChat+=@(
- 'industries.html','construction-bookkeeping.html','restaurant-bookkeeping.html',
+ 'lawyers.html','industries.html','construction-bookkeeping.html','restaurant-bookkeeping.html',
  'retail-store-bookkeeping.html','membership-business-bookkeeping.html',
  'professional-services-bookkeeping.html','real-estate-bookkeeping.html',
  'fitness-bookkeeping.html','pilates-studio-bookkeeping.html','yoga-studio-bookkeeping.html','gym-bookkeeping.html',

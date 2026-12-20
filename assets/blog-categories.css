@@ -80,6 +80,7 @@
   object-fit: cover !important;
 }
 
+html[lang="en"] .pt-blog [data-category-route="blog-category-accounts-billing"] .pt-category-articles,
 html[lang="en"] .pt-blog [data-category-route="blog-category-bookkeeping"] .pt-category-articles {
   grid-auto-rows: 1fr !important;
 }
