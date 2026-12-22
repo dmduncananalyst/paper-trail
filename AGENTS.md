@@ -141,3 +141,7 @@ at the same viewing angle as the person using it. Inspect the original
 image at 100% scale and zoom in to check labels, amounts and totals. Reject
 blank displays, unreadable or distorted financial information and images
 where a shallow depth of field obscures the record.
+
+## Numbered website lists
+
+In numbered lists of companies, products, suppliers, or websites, follow each name with a colon and a clickable domain linked to the official website. Use light blue, underlined links. Keep other external references in Resources and out of informational paragraphs.

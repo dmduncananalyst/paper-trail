@@ -16,9 +16,9 @@ SLUGS = [
 # Category entries are keyed by stable article URLs.
 GROUPS = (
     "bookkeeping bookkeeping-near-me bookkeeping-services what-is-a-bookkeeper having-a-tax-person-does-not-replace-a-bookkeeper having-a-payroll-company-does-not-replace-a-bookkeeper local-bookkeeping-vs-online-bookkeeping-services what-is-bookkeeping-and-its-importance bookkeeper-vs-accountant-vs-cpa bookkeeping-checklist-for-new-businesses what-is-a-bookkeeper-and-do-i-need-one what-small-business-owners-need-to-know-about-bookkeeping can-a-bookkeeper-catch-up-months-of-missing-transactions secure-access-approvals-outsourced-bookkeeping switch-bookkeeping-providers-midyear-record-transfer outsourced-bookkeeping-vs-first-in-house-bookkeeper five-reasons-every-business-needs-bookkeeping when-personal-and-business-spending-become-one the-real-cost-of-monthly-bookkeeping-for-small-businesses the-point-when-managing-your-own-books-stops-making-sense catch-up-bookkeeping-overdue-books",
-    "what-is-payroll-and-how-it-works payroll-taxes-vs-income-taxes california-payroll-record-retention-requirements can-a-monthly-review-catch-payroll-and-sales-tax-gaps",
+    "payroll-timecards-and-pay-corrections payroll-software payroll-software-for-small-business payroll-service what-is-payroll-and-how-it-works payroll-taxes-vs-income-taxes california-payroll-record-retention-requirements can-a-monthly-review-catch-payroll-and-sales-tax-gaps",
     "accounts-receivable accounts-receivable-vs-payable accounts-payable-vs-receivable accounts-payable-meaning invoices-vs-receipts-vs-bills invoicing-software-vs-professional-invoicing-services what-is-invoicing-and-why-is-it-important managing-business-expenses-when-customers-pay-late accounts-payable-and-receivable vendor-paid-twice-nobody-noticed-for-months customer-deposits-spent-like-earnings-work-still-owed gift-cards-sold-money-collected-work-still-owed-in-january",
-    "when-your-business-makes-money-but-you-cannot-afford-to-pay-yourself business-expenses-paid-personal-credit-card business-loan-proceeds-nobody-can-show-where-money-went lender-asked-for-clean-financials-books-could-not-answer profit-vs-cash-flow-business-money",
+    "financial-management what-do-financial-managers-do personal-finance-manager financial-manager-job-description when-your-business-makes-money-but-you-cannot-afford-to-pay-yourself business-expenses-paid-personal-credit-card business-loan-proceeds-nobody-can-show-where-money-went lender-asked-for-clean-financials-books-could-not-answer profit-vs-cash-flow-business-money",
     "hiring-a-bookkeeper-for-your-quickbooks square-stripe-booking-app-deposits-not-matching-bank sales-report-bank-deposits-never-agree can-a-bank-feed-change-a-reconciled-month",
     "reconcile-delivery-app-sales-fees-refunds-deposits inventory-does-not-match-bookkeeping-records the-contractor-records-that-make-january-difficult",
     "bookkeeping-cleanup-before-tax-season 5-ways-to-cut-your-small-business-tax-bill-in-2025 3-ways-to-save-money-on-your-small-business-taxes how-to-prepare-for-tax-season-as-a-small-business-owner how-to-prepare-your-books-for-tax-season the-receipts-that-disappear-before-the-year-ends tax-ready-bookkeeping-records",
@@ -159,6 +159,16 @@ def build():
                 )
                 title = labels[i] + (f" · {page}" if page > 1 else "")
                 description = f'{labels[7]} · {title} · Paper Trail'
+                if lang == "en" and slug == "payroll":
+                    title = "Payroll Records and Paycheck Corrections" if page == 1 else "Payroll Taxes and Monthly Record Reviews"
+                    description = "Trace a paycheck from recorded hours to payment, compare payroll software for small businesses, and see which tasks a payroll provider can handle." if page == 1 else "Review payroll records alongside your monthly books, check for missing payments, and learn how payroll taxes differ from employee income taxes."
+                if lang == "en" and slug == "financial-management":
+                    title = "Financial Management for Business Owners" + (f" · {page}" if page > 1 else "")
+                    description = {
+                        1: "Learn how financial managers oversee budgets, cash flow, and reporting, and explore how to organize personal finances and define a financial manager’s role.",
+                        2: "Explore practical examples of business expenses, loan proceeds, and owner payments, and see how accurate records help explain changes in available cash.",
+                        3: "Compare profit with cash flow to see where your business money goes and why the balance in your bank account can differ from the profit on your reports.",
+                    }[page]
                 if lang == "en" and slug == "accounts-billing":
                     title = "Accounts and Billing for Business Owners" + (f" · {page}" if page > 1 else "")
                     description = {

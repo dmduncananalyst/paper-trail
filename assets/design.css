@@ -789,3 +789,115 @@ html .pt-preview .payroll-opening>.payroll-page-title{
     padding-block: 30px;
   }
 }
+
+/* Published articles share the reading template with undated service answers. */
+@media (min-width: 1280px) {
+  body.pt-reading #main .reading-feature > .reading-column:has(.publication-date) {
+    width: min(75vw, 100%);
+    max-width: 1180px;
+    margin-inline: auto;
+  }
+}
+body.pt-reading #main .reading-column:has(.publication-date) :is(h2, h3) {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+}
+body.pt-reading #main .reading-column:has(.publication-date) h2 {
+  font-size: clamp(23px, 2.1vw, 26px);
+}
+body.pt-reading #main .reading-column:has(.publication-date) h3 {
+  font-size: 21px;
+}
+body.pt-reading #main .reading-column:has(.publication-date) .reference-list h2 {
+  font-size: 16px;
+}
+
+/* Older articles nest the same prose inside service-page section wrappers. */
+body.pt-reading #main .reading-column:has(.publication-date) .story-section {
+  margin: 0;
+}
+body.pt-reading #main .reading-column:has(.publication-date) .section-copy {
+  max-width: none;
+}
+body.pt-reading #main .reading-column:has(.publication-date) .story-section h2::before {
+  content: none;
+}
+body.pt-reading #main .reading-column:has(.publication-date) .reading-spread :is(.story-section h2, p) {
+  margin: 0 0 19px;
+}
+body.pt-reading #main .reading-column:has(.publication-date) :is(.reading-spread p, .reading-lead) {
+  font-size: 16px;
+  line-height: 1.65;
+}
+body.pt-reading #main .reading-column:has(.publication-date) .example-section {
+  padding: 0 !important; /* Override presentation.css at both breakpoints. */
+  background: transparent;
+}
+body.pt-reading #main .reading-column:has(.publication-date) .example-section h2 {
+  font-style: normal;
+}
+
+/* Match the Talk With Paper Trail control. Keep long labels readable
+   and constrain buttons inside narrow cards. */
+@layer content-buttons {
+  main {
+    --pt-button-width: 195.375px;
+    --pt-button-height: 50.4px;
+  }
+  @media (max-width: 650px) {
+    main { --pt-button-width: 230.125px; }
+  }
+  main :where(.action, .btn[data-open-chat], .quote-submit, .card-action):not([hidden], nav *, dialog *) {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    justify-self: center;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    flex: none !important;
+    width: var(--pt-button-width) !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: var(--pt-button-height) !important;
+    height: auto !important;
+    padding: 11px 20px !important;
+    font: 400 16px/1.65 "DM Sans", "Segoe UI", Arial, sans-serif !important;
+    letter-spacing: normal !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    text-decoration: none !important;
+    background: #202020 !important;
+    color: #fff !important;
+    border: 1px solid #202020 !important;
+    border-radius: 0 !important;
+  }
+  main :where(.action, .btn[data-open-chat], .quote-submit, .card-action):not([hidden], nav *, dialog *):is(:hover,:active) {
+    background: #666 !important;
+  }
+  /* Use the surrounding padding on narrow phones without resizing the cards. */
+  @media (max-width: 850px) {
+    main :is(.package-plan, .service-overview-card, .weekly-quote-actions,
+              .coverage-local, .scope-summary, .service-inquiry-actions:not(.four-contact-options)) > .action,
+    main .scope-summary > div > .action {
+      max-width: calc(100% + 24px) !important;
+      margin-inline: clamp(-12px, (100% - var(--pt-button-width)) / 2, 0px) !important;
+    }
+  }
+  @media (min-width: 651px) {
+    main .service-inquiry-actions.two-primary-actions {
+      min-width: min(100%, calc(2 * var(--pt-button-width) + 16px));
+    }
+  }
+  /* Keep a gap to adjacent photos when a card has a narrow text column. */
+  main .county-card .action {
+    max-width: calc(100% + 12px) !important;
+    margin-inline: -6px !important;
+  }
+  main .home-note-copy .action {
+    max-width: calc(100% + 16px) !important;
+    margin-inline: clamp(-8px, (100% - var(--pt-button-width)) / 2, 0px) !important;
+  }
+}

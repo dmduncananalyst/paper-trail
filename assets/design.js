@@ -39,3 +39,36 @@ phoneDialog.querySelector('.copy-phone').addEventListener('click',async()=>{cons
  ['Monday through Friday: 8:00 AM to 5:00 PM PT','Saturday: 10:00 AM to 2:00 PM PT','Sunday: Closed'].forEach((line,i)=>{if(i)text.append(document.createElement('br'));text.append(document.createTextNode(line))});
  section.append(title,text);footer.querySelector('.footer-bottom').before(section);
 })();
+
+// Keep companion buttons as tall as the longest localized label in their group.
+(() => {
+  const main = document.querySelector('main');
+  if (!main) return;
+  const groups = new Map();
+  const articles = main.querySelector('.reading-actions');
+  const selector = '.action, .btn[data-open-chat], .quote-submit, .card-action';
+  for (const button of main.querySelectorAll(selector)) {
+    if (button.closest('nav, dialog')) continue;
+    const group = (button.closest('.reading-actions, .home-conversation') && articles) ||
+      button.closest('.consultation-choices, .service-inquiry-actions, .home-conversation') ||
+      button.parentElement;
+    if (!groups.has(group)) groups.set(group, []);
+    groups.get(group).push(button);
+  }
+  const sets = [...groups.values()].filter(items => items.length > 1);
+  if (!sets.length) return;
+  function matchHeights() {
+    for (const items of sets) {
+      for (const button of items) button.style.removeProperty('--pt-button-height');
+    }
+    const heights = sets.map(items => Math.max(...items.map(button => button.getBoundingClientRect().height)));
+    sets.forEach((items, i) => {
+      if (heights[i] > 50.4) {
+        for (const button of items) button.style.setProperty('--pt-button-height', heights[i] + 'px');
+      }
+    });
+  }
+  main.addEventListener('toggle', matchHeights, true);
+  document.fonts.ready.then(matchHeights);
+  window.addEventListener('resize', matchHeights);
+})();
