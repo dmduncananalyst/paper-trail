@@ -79,7 +79,13 @@ foreach($page in $pages){
  $expectedConfigs=if($sourceName -match '^state-records/' -or $withoutChat -ccontains $sourceName){0}else{1}
  if($configs.Count -ne $expectedConfigs){$errors.Add('Chat config count: '+$relative)}elseif($configs.Count){
   $chats++;$config=$configs[0].Groups[1].Value | ConvertFrom-Json
-  if($html -notmatch 'id="conversation-dialog"' -or $html -notmatch 'data-open-chat'){$errors.Add('Missing chat UI: '+$relative)}
+  # English informational articles end with reading links instead of a sales CTA.
+  if($locale -eq 'en' -and $individualArticle -and $html.Contains('class="reading-actions"')){
+   if($html -notmatch '<div class="reading-actions">(?:<a class="action" href="notes\.html">Notes</a>)?<a class="action quiet" href="blog\.html">Blog</a></div>'){
+    $errors.Add('Invalid article navigation: '+$relative)
+   }
+  }elseif($html -notmatch 'data-open-chat'){$errors.Add('Missing chat opener: '+$relative)}
+  if($html -notmatch 'id="conversation-dialog"'){$errors.Add('Missing chat dialog: '+$relative)}
  }
  $base=if($html -match '<base href="([^"]+)"'){[IO.Path]::GetFullPath((Join-Path $page.DirectoryName $Matches[1]))}else{$page.DirectoryName}
  foreach($match in [regex]::Matches(($html -replace '<base[^>]*>',''),'(?:href|src)="([^"#]+)"')){
