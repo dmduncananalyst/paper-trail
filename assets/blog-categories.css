@@ -84,3 +84,23 @@ html[lang="en"] .pt-blog [data-category-route="blog-category-accounts-billing"] 
 html[lang="en"] .pt-blog [data-category-route="blog-category-bookkeeping"] .pt-category-articles {
   grid-auto-rows: 1fr !important;
 }
+
+html[lang="en"] .pt-blog [data-category-route="blog-category-accounting-software"] .pt-category-articles {
+  grid-auto-rows: 1fr !important;
+}
+html[lang="en"] .pt-blog [data-category-route="blog-category-accounting-software"] .pt-category-articles > .blog-story > img {
+  width: 100%;
+  height: auto !important;
+  aspect-ratio: 3 / 2 !important;
+  object-fit: cover !important;
+}
+
+/* Center Read controls within stacked cards while keeping the shared button size. */
+@layer content-buttons {
+  @media (max-width: 650px) {
+    .pt-blog .blog-story-list .blog-story a.action:not([hidden]) {
+      display: flex !important;
+      margin-inline: auto !important;
+    }
+  }
+}

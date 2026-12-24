@@ -1,0 +1,35 @@
+/* Full URLs and original punctuation remain visible above phone widths. */
+ol.linked-offerings .phone-label { display: none !important; }
+@media (max-width: 599px) {
+  ol.linked-offerings > li > br { display: inline !important; }
+  html body main ol.linked-offerings {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: auto !important;
+    padding-inline: 10px !important;
+    list-style: decimal inside !important;
+  }
+  html body main ol.linked-offerings > li {
+    display: list-item !important;
+    list-style: decimal inside !important;
+    text-align: left !important;
+    font-variant-numeric: tabular-nums;
+    padding: 0 !important;
+    margin: 0 !important;
+    line-height: 1.6;
+    text-wrap: wrap !important;
+    max-inline-size: none !important;
+    width: 100% !important;
+    box-sizing: border-box;
+  }
+  html body main ol.linked-offerings > li + li { margin-top: 14px !important; }
+  html body main ol.linked-offerings .full-label { display: none !important; }
+  html body main ol.linked-offerings .phone-label { display: inline !important; }
+  html body main ol.linked-offerings a { display: inline !important; white-space: normal !important; overflow-wrap: anywhere; }
+}
+
+html body main ol.linked-offerings > li,
+html body main ol.linked-offerings > li::marker,
+html body main ol.linked-offerings > li :is(span, a) { font-weight: 400 !important; }
+html body main ol.linked-offerings > li strong.offering-name { font-weight: 700 !important; }

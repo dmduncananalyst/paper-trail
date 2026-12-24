@@ -19,7 +19,7 @@ GROUPS = (
     "payroll-timecards-and-pay-corrections payroll-software payroll-software-for-small-business payroll-service what-is-payroll-and-how-it-works payroll-taxes-vs-income-taxes california-payroll-record-retention-requirements can-a-monthly-review-catch-payroll-and-sales-tax-gaps",
     "accounts-receivable accounts-receivable-vs-payable accounts-payable-vs-receivable accounts-payable-meaning invoices-vs-receipts-vs-bills invoicing-software-vs-professional-invoicing-services what-is-invoicing-and-why-is-it-important managing-business-expenses-when-customers-pay-late accounts-payable-and-receivable vendor-paid-twice-nobody-noticed-for-months customer-deposits-spent-like-earnings-work-still-owed gift-cards-sold-money-collected-work-still-owed-in-january",
     "financial-management what-do-financial-managers-do personal-finance-manager financial-manager-job-description when-your-business-makes-money-but-you-cannot-afford-to-pay-yourself business-expenses-paid-personal-credit-card business-loan-proceeds-nobody-can-show-where-money-went lender-asked-for-clean-financials-books-could-not-answer profit-vs-cash-flow-business-money",
-    "hiring-a-bookkeeper-for-your-quickbooks square-stripe-booking-app-deposits-not-matching-bank sales-report-bank-deposits-never-agree can-a-bank-feed-change-a-reconciled-month",
+    "quickbooks-online wave-accounting zoho-books hiring-a-bookkeeper-for-your-quickbooks square-stripe-booking-app-deposits-not-matching-bank sales-report-bank-deposits-never-agree can-a-bank-feed-change-a-reconciled-month",
     "reconcile-delivery-app-sales-fees-refunds-deposits inventory-does-not-match-bookkeeping-records the-contractor-records-that-make-january-difficult",
     "bookkeeping-cleanup-before-tax-season 5-ways-to-cut-your-small-business-tax-bill-in-2025 3-ways-to-save-money-on-your-small-business-taxes how-to-prepare-for-tax-season-as-a-small-business-owner how-to-prepare-your-books-for-tax-season the-receipts-that-disappear-before-the-year-ends tax-ready-bookkeeping-records",
 )
@@ -159,6 +159,13 @@ def build():
                 )
                 title = labels[i] + (f" · {page}" if page > 1 else "")
                 description = f'{labels[7]} · {title} · Paper Trail'
+                if lang == "en" and slug == "accounting-software":
+                    if page == 1:
+                        title = "Accounting Software for Small Businesses"
+                        description = "Compare QuickBooks Online, Wave Accounting, and Zoho Books. Learn how bank feeds, payment processing fees, and reconciliations affect your business records."
+                    elif page == 2:
+                        title = "Accounting Software and Bank Feeds, Page 2"
+                        description = "Learn why app deposits can differ from sales reports, how payment fees affect bank deposits, and what to check when bank feeds change reconciled transactions."
                 if lang == "en" and slug == "payroll":
                     title = "Payroll Records and Paycheck Corrections" if page == 1 else "Payroll Taxes and Monthly Record Reviews"
                     description = "Trace a paycheck from recorded hours to payment, compare payroll software for small businesses, and see which tasks a payroll provider can handle." if page == 1 else "Review payroll records alongside your monthly books, check for missing payments, and learn how payroll taxes differ from employee income taxes."

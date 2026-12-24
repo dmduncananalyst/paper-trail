@@ -13,7 +13,7 @@ if (!$destination.StartsWith($root+[IO.Path]::DirectorySeparatorChar)) {throw 'B
 if (Test-Path $destination) {throw 'Build output already exists. Use a fresh output directory.'}
 New-Item -ItemType Directory -Path $destination -Force | Out-Null
 # Explicit allowlist: working documents, scripts and verification never enter Pages.
-Get-ChildItem $root -File | Where-Object {$_.Extension -in @('.html','.svg') -or $_.Name -in @('CNAME','robots.txt','sitemap.xml','sitemap-translations.xml')} | Copy-Item -Destination $destination
+Get-ChildItem $root -File | Where-Object {$_.Extension -in @('.html','.svg') -or $_.Name -in @('CNAME','robots.txt','linked-offerings.css','sitemap.xml','sitemap-translations.xml')} | Copy-Item -Destination $destination
 foreach ($folder in @('assets','state-records','ar','es','fa','hy','ko','ru','te','tl','zh-CN')) {
     Copy-Item -LiteralPath (Join-Path $root $folder) -Destination $destination -Recurse
 }
