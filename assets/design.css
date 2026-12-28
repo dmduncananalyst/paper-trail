@@ -901,3 +901,13 @@ body.pt-reading #main .reading-column:has(.publication-date) .example-section h2
     margin-inline: clamp(-8px, (100% - var(--pt-button-width)) / 2, 0px) !important;
   }
 }
+
+/* Match the Financial Analysis body copy at each responsive font size. */
+@layer reading-spacing {
+  .pt-preview main :is(p, li, blockquote, figcaption, dd, .package-inclusion-text):not(
+    .plan-price, .payroll-price, .publication-date, .eyebrow, .pt-category-return,
+    nav *, button *, .action, .action *
+  ) {
+    line-height: 1.65 !important;
+  }
+}
