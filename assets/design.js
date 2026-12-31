@@ -72,3 +72,22 @@ phoneDialog.querySelector('.copy-phone').addEventListener('click',async()=>{cons
   document.fonts.ready.then(matchHeights);
   window.addEventListener('resize', matchHeights);
 })();
+
+
+// Resolve relative to the shared script, including on nested and translated pages.
+;(() => {
+  const policy = new URL('../privacy-policy.html', document.currentScript.src);
+  function addPrivacyLink() {
+    const legal = document.querySelector('.pt-footer .footer-bottom');
+    if (!legal || legal.querySelector('[data-privacy-link]')) return;
+    const link = document.createElement('a');
+    link.href = policy.href;
+    link.lang = 'en';
+    link.dataset.privacyLink = '';
+    link.textContent = 'Privacy Policy';
+    link.style.textDecoration = 'underline';
+    legal.append(' ', link);
+  }
+  document.addEventListener('DOMContentLoaded', addPrivacyLink);
+  window.addEventListener('load', addPrivacyLink);
+})();
