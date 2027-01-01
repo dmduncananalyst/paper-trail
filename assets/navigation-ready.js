@@ -2,43 +2,15 @@ window.PAPER_TRAIL_SERVICE_MENU={"en":{"All Services":"All Services","All Packag
 /* Shared navigation controller. Labels are prepended from saved translations. */
 (() => {
   const scriptRoot = new URL('.', document.currentScript.src);
-  const desktop = matchMedia('(min-width: 651px)').matches;
-  let finishNavigationPaint = () => {};
-  if (desktop) {
-    const gate = document.createElement('link');
-    gate.rel = 'expect';
-    gate.href = '#pt-desktop-navigation-painted';
-    gate.setAttribute('blocking', 'render');
-    document.head.append(gate);
-    const timeout = setTimeout(() => gate.remove(), 900);
-    finishNavigationPaint = () => {
-      clearTimeout(timeout);
-      gate.remove();
-    };
-  }
-  if (desktop) {
-    const navigationFont = document.createElement('link');
-    navigationFont.rel = 'preload';
-    navigationFont.as = 'font';
-    navigationFont.type = 'font/ttf';
-    navigationFont.crossOrigin = 'anonymous';
-    navigationFont.href = new URL('fonts/dm-sans.ttf', scriptRoot);
-    document.head.append(navigationFont);
-  }
-
   const css = document.createElement('link');
   css.rel = 'stylesheet'; css.setAttribute('blocking', 'render'); css.href = new URL('service-package-overviews.css', scriptRoot);
-  if (desktop) {
-    css.addEventListener('load', () => {
-      document.fonts.load('500 16px "Paper Trail Navigation"')
-        .then(() => {
-          if (document.readyState !== 'loading') finishNavigationPaint();
-          else document.addEventListener('DOMContentLoaded', finishNavigationPaint, {once: true});
-        }, finishNavigationPaint);
-    }, {once: true});
-    css.addEventListener('error', finishNavigationPaint, {once: true});
+  if (!document.querySelector('link[data-header-layout]')) document.head.append(css);
+  function loadHeaderFonts() {
+    document.fonts.load('500 16px "DM Sans"');
+    document.fonts.load('400 40px "Libre Caslon Display"');
   }
-  document.head.append(css);
+  if (document.querySelector('link[data-header-layout]')) loadHeaderFonts();
+  else document.addEventListener('DOMContentLoaded',loadHeaderFonts,{once:true});
   const previews = document.createElement('script');
   previews.src = new URL('navigation-previews.js', scriptRoot);
   document.head.append(previews);
@@ -585,6 +557,63 @@ window.PAPER_TRAIL_SERVICE_MENU={"en":{"All Services":"All Services","All Packag
       ]
     }
   };
+  // A page can finish parsing the header before its heading and media arrive.
+  const startOpeningLayout = () => {
+    const mobile = matchMedia('(max-width:650px)');
+    const homeHero = document.querySelector('.pt-home .home-hero');
+    if (!homeHero || !homeHero.querySelector('.hero-heading h1') ||
+        !homeHero.querySelector('.hero-workspace')) return false;
+    {
+      const header = document.querySelector('.pt-header');
+      const heading = homeHero.querySelector('.hero-heading');
+      const title = heading.querySelector('h1');
+      const workspace = homeHero.querySelector('.hero-workspace');
+      const splitOpening = matchMedia('(min-width: 1101px) and (not (pointer: coarse))');
+      let layoutWidth, layoutHeight;
+      const fitHero = () => {
+        if(layoutWidth!==innerWidth || !matchMedia('(pointer:coarse)').matches){
+          layoutWidth=innerWidth;
+          layoutHeight=innerHeight;
+        }
+        if (!mobile.matches && header) {
+          homeHero.style.setProperty("--pt-home-header-height", Math.ceil(header.getBoundingClientRect().height) + "px");
+        }
+        const upperContent = splitOpening.matches ? title : heading;
+        const desktopCentered = !mobile.matches;
+        const headingBottom = desktopCentered
+          ? homeHero.getBoundingClientRect().top + parseFloat(getComputedStyle(homeHero).paddingTop) + upperContent.getBoundingClientRect().height
+          : upperContent.getBoundingClientRect().bottom;
+        const room = layoutHeight - Math.ceil(headingBottom + scrollY) - 22;
+        homeHero.style.setProperty('--home-media-room', Math.max(100, room) + 'px');
+        homeHero.removeAttribute('data-tight-hero-spacing');
+        if (desktopCentered && !splitOpening.matches && workspace) {
+          const style = getComputedStyle(homeHero);
+          const padding = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+          const contentHeight = workspace.getBoundingClientRect().bottom - heading.getBoundingClientRect().top + padding;
+          if (contentHeight > layoutHeight - (homeHero.getBoundingClientRect().top + scrollY) + 1) {
+            homeHero.setAttribute('data-tight-hero-spacing', '');
+          }
+        }
+      };
+      const observer = new ResizeObserver(fitHero);
+      observer.observe(heading);
+      observer.observe(title);
+      if (header) observer.observe(header);
+      addEventListener('resize', fitHero, {passive:true});
+      fitHero();
+    }
+    return true;
+  };
+  if (!startOpeningLayout() && document.readyState === 'loading') {
+    const openingObserver = new MutationObserver(() => {
+      if (!document.body) return;
+      if (!document.querySelector('.pt-home') && document.querySelector('main')) {
+        openingObserver.disconnect();
+      } else if (startOpeningLayout()) openingObserver.disconnect();
+    });
+    openingObserver.observe(document.documentElement,{childList:true,subtree:true});
+    document.addEventListener('DOMContentLoaded',()=>openingObserver.disconnect(),{once:true});
+  }
   const init = () => {
     const nav = document.querySelector('.pt-header .pt-nav');
     if (!nav || nav.dataset.organizedNavigation) return;
@@ -768,41 +797,6 @@ window.PAPER_TRAIL_SERVICE_MENU={"en":{"All Services":"All Services","All Packag
       else if (mobile.matches && nav.hasAttribute('data-mobile-open')) setMobileMenu(false, true);
     });
     addEventListener('resize', () => { if (!mobile.matches) close(); });
-    const homeHero = document.querySelector('.pt-home .home-hero');
-    if (homeHero) {
-      const header = document.querySelector('.pt-header');
-      const heading = homeHero.querySelector('.hero-heading');
-      const title = heading.querySelector('h1');
-      const workspace = homeHero.querySelector('.hero-workspace');
-      const splitOpening = matchMedia('(min-width: 1101px) and (not (pointer: coarse))');
-      const fitHero = () => {
-        if (!mobile.matches && header) {
-          homeHero.style.setProperty("--pt-home-header-height", Math.ceil(header.getBoundingClientRect().height) + "px");
-        }
-        const upperContent = splitOpening.matches ? title : heading;
-        const desktopCentered = !mobile.matches;
-        const headingBottom = desktopCentered
-          ? homeHero.getBoundingClientRect().top + parseFloat(getComputedStyle(homeHero).paddingTop) + upperContent.getBoundingClientRect().height
-          : upperContent.getBoundingClientRect().bottom;
-        const room = innerHeight - Math.ceil(headingBottom + scrollY) - 22;
-        homeHero.style.setProperty('--home-media-room', Math.max(100, room) + 'px');
-        homeHero.removeAttribute('data-tight-hero-spacing');
-        if (desktopCentered && !splitOpening.matches && workspace) {
-          const style = getComputedStyle(homeHero);
-          const padding = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
-          const contentHeight = workspace.getBoundingClientRect().bottom - heading.getBoundingClientRect().top + padding;
-          if (contentHeight > innerHeight - homeHero.getBoundingClientRect().top + 1) {
-            homeHero.setAttribute('data-tight-hero-spacing', '');
-          }
-        }
-      };
-      const observer = new ResizeObserver(fitHero);
-      observer.observe(heading);
-      observer.observe(title);
-      if (header) observer.observe(header);
-      addEventListener('resize', fitHero, {passive:true});
-      fitHero();
-    }
     addEventListener('scroll', () => { const current = groups.find(g => !g.panel.hidden); if (current) position(current); }, {passive:true});
   };
   if (document.readyState === 'loading') {

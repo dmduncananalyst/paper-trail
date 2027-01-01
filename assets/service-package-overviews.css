@@ -1,10 +1,4 @@
-@font-face {
-  font-family: 'Paper Trail Navigation';
-  src: url('fonts/dm-sans.ttf') format('truetype');
-  font-style: normal;
-  font-weight: 100 1000;
-  font-display: block;
-}
+
 
 /* Preserve the Paper Trail header and Notes typography; organize destinations. */
 html body .pt-header .pt-nav[data-organized-navigation]{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:12px 24px!important;overflow:visible!important;font-size:16px!important}
@@ -954,7 +948,7 @@ html body.pt-about main .about-services > .about-service-choices > a > div .acti
   }
   html body .pt-header .pt-nav[data-organized-navigation] > a,
   html body .pt-header .pt-nav[data-organized-navigation] > .nav-family > a {
-    font-family: 'Paper Trail Navigation', 'Segoe UI', Arial, sans-serif !important;
+    font-family: 'DM Sans', 'Segoe UI', Arial, sans-serif !important;
     font-size: inherit !important;
     font-weight: 500 !important;
   }

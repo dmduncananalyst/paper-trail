@@ -23,7 +23,25 @@
         photo.style.removeProperty('object-fit');
       }
     }
-    cards.replaceChildren(articles);
+    if (mobile.matches) {
+      // Retain in-flight image requests when the phone and desktop slices overlap.
+      const key = card => card.querySelector('a[href]').href;
+      const existing = new Map([...cards.children].map(card => [key(card), card]));
+      const desired = [...articles.children].map(card => existing.get(key(card)) || card);
+      desired.forEach((card, i) => {
+        const image = card.querySelector('img');
+        if (image) {
+          image.style.removeProperty('object-fit');
+          if (i === 0) {
+            image.loading = 'eager';
+            image.fetchPriority = 'high';
+            image.decoding = 'sync';
+          }
+        }
+        if (cards.children[i] !== card) cards.insertBefore(card, cards.children[i] || null);
+      });
+      while (cards.children.length > desired.length) cards.lastElementChild.remove();
+    } else cards.replaceChildren(articles);
     pages.replaceChildren();
     pages.hidden = total < 2;
     if (pages.hidden) return;

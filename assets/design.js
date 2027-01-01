@@ -20,7 +20,7 @@ const email=document.querySelector('.email-dialog');let opener;document.querySel
 window.paperTrailUI={language:()=>language,localeGaps:()=>[...document.querySelectorAll('[data-i18n]')].map(e=>e.dataset.i18n).filter(k=>!locales[language]?.[k]),providerCalls:0};
 
 function fitMobileServices(){const label=document.querySelector('.home-services .section-label');if(!label)return;const h=label.querySelector('h2'),button=label.querySelector('.action');if(!h||!button)return;label.classList.remove('mobile-stacked');const range=document.createRange();range.selectNodeContents(h);const titleBox=range.getBoundingClientRect(),buttonBox=button.getBoundingClientRect();const collides=titleBox.right+16>buttonBox.left&&titleBox.left<buttonBox.right+16;label.classList.toggle('mobile-stacked',matchMedia('(max-width:650px)').matches&&collides)}
-addEventListener('resize',fitMobileServices);document.addEventListener('preview-language',()=>requestAnimationFrame(fitMobileServices));document.fonts.ready.then(fitMobileServices);requestAnimationFrame(fitMobileServices);
+addEventListener('resize',fitMobileServices);document.addEventListener('preview-language',()=>requestAnimationFrame(fitMobileServices));fitMobileServices();document.fonts.ready.then(fitMobileServices);
 const phoneDialog=document.createElement('dialog');phoneDialog.className='phone-dialog';phoneDialog.setAttribute('aria-labelledby','phone-title');phoneDialog.innerHTML='<button type="button" class="phone-close" aria-label="Close call options">&#215;</button><h2 id="phone-title">Call Paper Trail</h2><p class="phone-number">818-934-0444</p><div class="phone-actions"><a class="action" href="tel:+18189340444">Open Calling App</a><button type="button" class="action quiet copy-phone">Copy Number</button></div><p class="phone-status" role="status"></p>';document.body.append(phoneDialog);
 const savedText=value=>window.PAPER_TRAIL_CHAT_LOCALES?.[language]?.[value]||value;phoneDialog.querySelectorAll('h2,a,button').forEach(e=>{if(e.childElementCount===0)e.textContent=savedText(e.textContent);if(e.hasAttribute('aria-label'))e.setAttribute('aria-label',savedText(e.getAttribute('aria-label')))});let phoneOpener;
 const mobilePhone=()=>matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -69,6 +69,7 @@ phoneDialog.querySelector('.copy-phone').addEventListener('click',async()=>{cons
     });
   }
   main.addEventListener('toggle', matchHeights, true);
+  matchHeights();
   document.fonts.ready.then(matchHeights);
   window.addEventListener('resize', matchHeights);
 })();

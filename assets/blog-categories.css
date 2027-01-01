@@ -53,11 +53,11 @@
     padding-block: 16px;
   }
   .pt-blog .pt-category-articles > .blog-story > img {
-    width: auto;
+    width: 100%;
     height: auto;
     max-width: 100%;
     max-height: min(300px, 44vh);
-    aspect-ratio: auto;
+    aspect-ratio: revert;
     justify-self: center;
     object-fit: contain !important;
   }

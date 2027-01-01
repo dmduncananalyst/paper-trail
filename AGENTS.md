@@ -145,3 +145,59 @@ where a shallow depth of field obscures the record.
 ## Numbered website lists
 
 In numbered lists of companies, products, suppliers, or websites, follow each name with a colon and a clickable domain linked to the official website. Use light blue, underlined links. Keep other external references in Resources and out of informational paragraphs.
+
+## Professional activity and storefront photography
+
+Check that the tools, equipment, posture, technique, and work surface match
+actual professional practice. Show commercial equipment for commercial
+cleaning. Inspect the whole frame, including furnishings, lighting, and
+background objects. Legal books should vary naturally in size and placement.
+For commercial scenes, use legible, correctly spelled business signs in
+realistic positions. Verify names and surroundings for identifiable locations.
+Use plausible fictional names for generic scenes. Reject blank storefronts.
+Show people engaged in a natural activity that belongs in the setting.
+Avoid posed onlookers in empty streets or parking lots. For residential
+property, yard, and construction photos, use lawns or turf where suitable,
+ordinary shrubs, shade trees, and fruit trees. Exclude cacti, agave, yucca,
+and other spiky or prickly landscaping.
+For operating businesses, show maintained exteriors, appropriately occupied
+parking, and normal customer activity. Reserve vacant or deteriorated settings
+for topics that specifically call for them.
+
+## Informational articles
+Check for repeated prose before implementation. Similar topics are acceptable.
+Request rewrite approval immediately if substantial duplication requires a rewrite.
+Preserve the approved title. Keep sales pitches and contact actions out of article
+bodies and endings. Preserve navigation, footers, Resources and event actions.
+Keep external links out of ordinary narrative in new copy. In numbered lists of
+named offerings use each name followed by a hyphen and a verified clickable URL.
+Preserve existing approved links. Keep new work in English until instructed otherwise.
+
+On phones, align numbered offerings at one shared left edge, retaining the existing vertical gaps. Format each entry as number, name, hyphen and clickable website address. Shorten long visible URLs to their domains while preserving the complete href, readable font size and desktop layout. Avoid horizontal scrolling.
+
+Bold only the offering name on every screen. Keep the number, separator and URL regular weight. Never center individual entries independently.
+
+## Blog paragraph spacing
+Preserve the supplied article's paragraph boundaries in individual HTML paragraphs.
+Distinguish PDF line wraps and page breaks from true paragraph breaks. Keep
+sentences within a paragraph together. Use the existing article paragraph spacing
+and verify the rendered gaps on phones and larger screens. Do not use empty
+paragraphs or repeated line breaks for spacing.
+
+
+## Permanent loading and navigation protection — 2027-01-01
+
+The owner approved this site's current implementation. Before any assignment, including routine publishing, preserve the following source and all equivalent inline sections. Do not replace, rewrite, restructure, refactor, optimize or override any of this behavior. If protected behavior must change, explain the specific change and obtain explicit owner permission for that functionality before editing it.
+
+### Paper Trail source
+
+`assets/site.css`, `assets/navigation-ready.js`, `assets/service-package-overviews.css`, `assets/navigation-previews.js`, `assets/presentation.css`, `assets/design.css`, `assets/design.js`, `assets/site.js`, `assets/local-review-safety.js`, `assets/english-menu-review.js`, `assets/translation-workflow/navigation.js`, `assets/translation-workflow/display.css`.
+
+Keep the header-layout link before site.css, embedded DM Sans and Libre Caslon faces, navigation-ready parser observer, organized pt-nav, pt-header, brand-art, header-tools, language selector and translated route base. Retain mobile through 650px, desktop from 651px, the 1101px fine-pointer split and locale-specific widths. Keep home-hero sizing, media room, opening posters and video-frame sizing. Use the same shell in tools/build-blog-categories.py output.
+
+### Rules for every page and language
+
+- Use this site's matching approved page template and its exact shared imports, ordering, header and initialization. This applies to articles, archives, categories, services, industries, locations, resources, landing pages, translations and new sections. Preserve relative paths and file preview behavior. Do not introduce per-page loading systems, parallel navigation, competing styles or late markup replacement.
+- Preserve initial paint, transitions, font loading, logo and header geometry, dropdown position and sizing, hamburger and submenu behavior, hover, focus, opening and closing, media preloads, dimensions, poster and playback, hero layout, responsive breakpoints, viewport and scroll handling and content positioning. Prevent flashes, blank screens, delayed rendering, resizing, jumps and extra animations.
+- Ordinary copy, metadata, dates, destinations, approved photographs and page additions remain editable. Add links within the existing structure without changing geometry or behavior. Preserve intrinsic dimensions and responsive media attributes. Never lock whole pages. Sitemap and SEO work must leave protected code intact.
+- Before staging, compare protected files and inline head, header, styles, scripts and media attributes with the private local baseline at refs/local/rendering-20270101 and the inventory in .git/rendering-20270101. Review both existing and newly generated pages. On another clone use the release commit introducing this section as the reference. Use git show to recover only approved sections, preserving unrelated edits. Never publish the local records, push the private ref, silently update the baseline or bypass hooks. Keep AGENTS.md tracked and outside the published site.
